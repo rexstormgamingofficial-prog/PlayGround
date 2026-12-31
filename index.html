@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101510">
+  <title>Hollow Pines — Nightfall is hungry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Hollow Pines home"><span class="brand-mark">✳</span><span>HOLLOW<span class="brand-muted"> PINES</span></span></a>
+      <div class="top-note"><span class="live-dot"></span> FIELD NOTES <span class="note-sep">/</span> 04:17 AM, OCT 1987</div>
+      <button class="sound-button" id="soundToggle" aria-label="Toggle sound">♫ <span>SOUND OFF</span></button>
+    </header>
+
+    <section class="intro-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> A FIELD GUIDE TO THE UNRETURNED</div>
+        <h1>Nightfall is <em>hungry.</em></h1>
+        <p class="subtitle">The road washed out before dusk. Gather what you can. Keep the fire alive.<br class="wide-only"> Whatever is calling from the trees, don't answer.</p>
+      </div>
+      <div class="stamp"><span>OREGON</span><b>41° 52' N</b><span>BLACKWOOD FOREST</span></div>
+    </section>
+
+    <section class="game-layout" aria-label="Survival game">
+      <div class="play-column">
+        <div class="game-frame">
+          <div class="frame-topline"><span><i class="tiny-square"></i> LIVE FEED <span id="statusText">— WAITING FOR DUSK</span></span><span class="coordinate" id="coords">N 41°52' · W 123°14'</span></div>
+          <div class="canvas-wrap">
+            <canvas id="game" width="960" height="560" aria-label="Top-down forest survival game"></canvas>
+            <div class="screen-cover" id="cover">
+              <div class="cover-card">
+                <div class="cover-kicker"><span>✳</span> EMERGENCY BROADCAST · 10/14/87</div>
+                <h2>They only come<br>after <em>dark.</em></h2>
+                <p>Find supplies. Build a fire. Make it through four nights and reach the ranger road.</p>
+                <button class="start-button" id="startButton">ENTER THE WOODS <span>↗</span></button>
+                <div class="cover-hint">HEADPHONES RECOMMENDED · NOTHING ELSE IS</div>
+              </div>
+            </div>
+            <div class="toast" id="toast" aria-live="polite"></div>
+            <div class="mobile-pad" id="mobilePad" aria-label="Touch movement controls">
+              <button data-dir="up" aria-label="Move up">▲</button>
+              <div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+            </div>
+          </div>
+          <div class="game-footer"><span><span class="keycap">WASD</span> MOVE <span class="keycap">E</span> GATHER <span class="keycap">F</span> FIRE <span class="keycap">SPACE</span> SHOVE</span><span class="footer-right">A PLACE THAT DOESN'T WANT YOU HERE <b>✳</b></span></div>
+        </div>
+        <div class="mobile-actions"><button id="mobileGather">GATHER <small>E</small></button><button id="mobileFire">BUILD FIRE <small>F</small></button><button id="mobileShove">SHOVE <small>SPACE</small></button></div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="side-card status-card">
+          <div class="card-label">YOUR LAST KNOWN STATUS <span class="rec-dot"></span></div>
+          <div class="phase-row"><div><div class="phase-label" id="phaseLabel">BEFORE NIGHTFALL</div><div class="phase-time" id="phaseTime">— — : — —</div></div><div class="day-badge" id="dayBadge">DAY<br><b>01</b></div></div>
+          <div class="phase-progress"><div id="phaseProgress"></div></div>
+          <div class="progress-caption"><span>THE SUN IS SINKING</span><span id="progressText">0%</span></div>
+          <div class="health-row"><span>CONDITION</span><div class="health-pips" id="healthPips"><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+
+        <div class="side-card pack-card">
+          <div class="card-label">WHAT YOU CARRIED OUT <span class="pack-count" id="packCount">0 / 9</span></div>
+          <div class="inventory-list">
+            <div class="resource"><span class="resource-icon wood-icon">▥</span><span>Dry timber<small>FIRE FUEL</small></span><b id="woodCount">0</b></div>
+            <div class="resource"><span class="resource-icon berry-icon">✿</span><span>Red berries<small>RESTORES 1 CONDITION</small></span><b id="berryCount">0</b></div>
+            <div class="resource"><span class="resource-icon scrap-icon">⌁</span><span>Old flares<small>ONE USE · PUSHES THEM BACK</small></span><b id="flareCount">0</b></div>
+          </div>
+          <div class="pack-tip"><span>↳</span> Press <b>E</b> beside a supply. Your bag holds 9 things.</div>
+        </div>
+
+        <div class="side-card objective-card">
+          <div class="objective-heading"><span class="radio-icon">◉</span><span>THE WAY OUT</span></div>
+          <p>Survive until the ranger road opens at first light.</p>
+          <div class="night-list" id="nightList"><span class="night-dot active"></span><span class="night-dot"></span><span class="night-dot"></span><span class="night-dot"></span><span class="night-caption">4 NIGHTS LEFT</span></div>
+        </div>
+
+        <div class="field-note"><span class="quote-mark">“</span><p id="fieldNote">The trees here grow in circles. Nobody planted them. Nobody remembers them being here.</p><span class="note-credit">— MARA VENN, PARK RANGER</span></div>
+        <button class="restart-button" id="restartButton">↻ &nbsp; START A NEW NIGHT</button>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>HOLLOW PINES COUNTY · EST. 1892</span><span>THE FOREST HAS A LONG MEMORY <b>✳</b></span><span>© BLACKWOOD FIELD OFFICE</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
