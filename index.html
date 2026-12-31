@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#111512" />
+  <title>Dreamwood — After the last flight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Dreamwood forest game"></canvas>
+    <div class="vignette"></div><div class="grain"></div><div class="scanlines"></div>
+    <div id="start-screen" class="screen visible">
+      <div class="title-mark"><span class="mark-icon">✳</span> FIELD NOTES <span class="mark-line"></span> NO. 010</div>
+      <div class="title-block"><div class="eyebrow">A survival story by Candlelight Studios</div><h1>DREAM<span>WOOD</span></h1><p class="title-sub">THE FOREST REMEMBERS EVERYONE.</p></div>
+      <div class="start-bottom"><div class="story-copy">Flight 407 went down at 2:17 AM.<br>Ten days until anyone comes looking.</div><button id="start-button" class="primary-button">WAKE UP <span>↗</span></button><div class="start-meta">A quiet place to get lost <span>•</span> 10 days, if you can</div></div>
+      <button class="icon-button start-settings" id="open-settings-start" aria-label="Settings">⚙</button>
+    </div>
+    <div id="hud" class="hud hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-symbol">✳</span><span>DREAMWOOD</span><i>FIELD JOURNAL</i></div>
+        <div class="day-card"><span class="moon-icon">◒</span><div><small id="phase-label">DAYLIGHT</small><strong id="day-label">DAY 01 <b>/ 10</b></strong></div><div class="day-progress"><span id="day-progress"></span></div></div>
+        <div class="top-actions"><div class="weather"><span class="weather-dot"></span><span id="weather-label">FOG · 12°</span></div><button class="icon-button" id="save-button" title="Save game">▣</button><button class="icon-button" id="open-settings" title="Settings">⚙</button></div>
+      </header>
+      <section class="needs-panel panel">
+        <div class="panel-kicker">CONDITION <span>01 — 04</span></div>
+        <div class="need-row"><span class="need-icon heart">♡</span><div class="need-info"><div><label>HEALTH</label><b id="health-value">100</b></div><div class="meter"><i id="health-meter" class="health-fill"></i></div></div></div>
+        <div class="need-row"><span class="need-icon">⌁</span><div class="need-info"><div><label>HUNGER</label><b id="hunger-value">84</b></div><div class="meter"><i id="hunger-meter"></i></div></div></div>
+        <div class="need-row"><span class="need-icon">◉</span><div class="need-info"><div><label>THIRST</label><b id="thirst-value">76</b></div><div class="meter"><i id="thirst-meter"></i></div></div></div>
+        <div class="need-row"><span class="need-icon">ϟ</span><div class="need-info"><div><label>STAMINA</label><b id="stamina-value">100</b></div><div class="meter"><i id="stamina-meter"></i></div></div></div>
+        <div class="condition-note"><span class="tiny-pulse"></span> YOU'RE ALONE OUT HERE</div>
+      </section>
+      <div class="location-tag"><span class="location-pin">⌖</span><div><strong id="location-name">THE CRASH SITE</strong><small>BLACKPINE FOREST · WASHINGTON</small></div></div>
+      <div id="objective-card" class="objective-card panel"><div class="objective-top"><span class="eyebrow">CURRENT OBJECTIVE</span><span class="objective-index">01 / 04</span></div><strong id="objective-title">Find your bearings</strong><div class="objective-desc" id="objective-desc">Gather what you can. The radio says ten days.</div><div class="objective-progress"><span id="objective-count">0 / 4 gathered</span><div class="mini-meter"><i id="objective-meter"></i></div></div></div>
+      <div id="interaction" class="interaction hidden"><span class="keycap">E</span><span id="interaction-label">PICK UP MATERIALS</span></div>
+      <div id="event-toast" class="event-toast"></div>
+      <div class="bottom-hud"><div class="flashlight-status"><span class="flash-icon">◉</span><div><small>FLASHLIGHT</small><div class="battery"><i id="battery-fill"></i></div></div><b id="battery-value">78%</b></div><div id="crosshair" class="crosshair"><i></i><i></i></div><div class="quickbar"><div class="quick-slot active"><small>1</small><span>◩</span><b>HATCHET</b></div><div class="quick-slot"><small>2</small><span>⌁</span><b>TORCH</b></div><div class="quick-slot"><small>3</small><span>◌</span><b>MEDKIT</b></div><button class="inventory-button" id="inventory-toggle"><span>▤</span> PACK <kbd>TAB</kbd></button></div></div>
+      <div id="inventory-panel" class="inventory-panel panel hidden"><div class="inventory-head"><div><span class="eyebrow">YOUR BELONGINGS</span><h2>Field pack</h2></div><button class="close-button" data-close="inventory-panel">×</button></div><div class="resource-grid" id="resource-grid"></div><div class="craft-section"><div class="panel-kicker">FIELD CRAFTING <span>NO BENCH NEEDED</span></div><div class="craft-row"><div><b>Rough shelter</b><small>Wood × 8 · Stone × 3</small></div><button class="craft-button" data-craft="shelter">BUILD</button></div><div class="craft-row"><div><b>Campfire</b><small>Wood × 5 · Stone × 2</small></div><button class="craft-button" data-craft="fire">BUILD</button></div><div class="craft-row"><div><b>Trail ration</b><small>Food × 1 · Water × 1</small></div><button class="craft-button" data-craft="ration">USE</button></div><div class="craft-row"><div><b>Radio repair kit</b><small>Metal × 4 · Wire × 2</small></div><button class="craft-button" data-craft="radio">CRAFT</button></div></div></div>
+      <div class="hint-strip"><span>WASD</span> MOVE <span>SHIFT</span> RUN <span>E</span> INTERACT <span>F</span> LIGHT <span>B</span> BUILD</div>
+    </div>
+    <div id="settings-modal" class="modal hidden"><div class="settings-window"><aside class="settings-sidebar"><div class="settings-brand"><span>✳</span><div>DREAMWOOD<small>FIELD SETTINGS</small></div></div><div class="settings-caption">PREFERENCES</div><nav id="settings-tabs"><button class="settings-tab active" data-tab="graphics"><span>◈</span> Graphics</button><button class="settings-tab" data-tab="camera"><span>⊙</span> Camera</button><button class="settings-tab" data-tab="controls"><span>⌘</span> Controls</button><button class="settings-tab" data-tab="audio"><span>♫</span> Audio</button><button class="settings-tab" data-tab="gameplay"><span>◷</span> Gameplay</button><button class="settings-tab" data-tab="accessibility"><span>◉</span> Accessibility</button></nav><div class="settings-sidebar-bottom"><span class="tiny-pulse"></span> CHANGES SAVE AUTOMATICALLY</div></aside><section class="settings-content"><div class="settings-heading"><div><span class="eyebrow">MAKE YOURSELF AT HOME</span><h2 id="settings-title">Graphics</h2></div><button id="close-settings" class="close-button">×</button></div><div class="settings-scroll" id="settings-body"></div><footer class="settings-footer"><span id="settings-saved">● &nbsp; All changes saved</span><button id="reset-settings" class="text-button">RESET TO DEFAULTS</button></footer></section></div></div>
+    <div id="death-screen" class="screen hidden"><div class="eyebrow">THE WOODS KEEP WHAT THEY TAKE</div><h2>YOU DIDN'T<br>MAKE IT HOME.</h2><p id="death-reason">The forest grew quiet.</p><button class="primary-button" id="restart-button">TRY AGAIN <span>↗</span></button></div>
+    <div id="ending-screen" class="screen hidden"><div class="eyebrow">DAY 10 · 06:42 AM</div><h2>YOU MADE IT<br><em>HOME.</em></h2><p>The helicopter lifts over the treetops.<br>Someone is still standing by the wreck, waving.</p><button class="primary-button" id="ending-continue">LET THE MORNING IN <span>↗</span></button></div>
+    <div id="mobile-controls" class="mobile-controls hidden"><div class="mobile-stick" id="move-stick"><i></i></div><div class="mobile-actions"><button data-action="interact">E</button><button data-action="light">◉</button><button data-action="run">⇧</button></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
