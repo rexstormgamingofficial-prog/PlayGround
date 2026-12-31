@@ -67,11 +67,30 @@ function setSetting(key,value){settings[key]=value;localStorage.setItem(settings
 function applySettings(){renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)*(settings.resolution||.8));renderer.setSize(innerWidth,innerHeight,false);camera.fov=Number(settings.fov)||76;camera.far=Number(settings.viewDistance)||260;camera.updateProjectionMatrix();scene.fog.density=(100-settings.fog)/5200;renderer.toneMappingExposure=(Number(settings.brightness)||100)/100*1.1;$('#game-shell').style.filter=`contrast(${Number(settings.contrast||100)/100})`;$('.grain').style.opacity=settings.vhs?'.1':'0';$('.scanlines').style.opacity=settings.vhs?'.14':'0';$('#fps-badge')?.classList.toggle('hidden',!settings.showFps)}
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false)});applySettings();
 
+function setLoading(percent,status,error){
+  $('#loading-progress').style.width=`${Math.max(8,Math.min(100,percent))}%`;
+  $('#loading-status').textContent=status;
+  if(error){$('#loading-error').textContent=error;$('#loading-error').classList.remove('hidden')}
+}
 function beginGame(){
-  $('#start-screen').classList.add('hidden');$('#hud').classList.remove('hidden');game.started=true;
-  if(!loadGame()) say('You wake beside the wreck. The radio is still warm.');
-  if(innerWidth>760&&canvas.requestPointerLock)canvas.requestPointerLock();
-  updateHUD();
+  if(game.started)return;
+  $('#loading-screen').classList.remove('hidden');
+  setLoading(12,'Checking the trail…');
+  requestAnimationFrame(()=>{
+    setLoading(55,'Loading the forest…');
+    try{
+      $('#start-screen').classList.remove('visible');$('#start-screen').classList.add('hidden');
+      $('#hud').classList.remove('hidden');game.started=true;
+      if(!loadGame()) say('You wake beside the wreck. The radio is still warm.');
+      updateHUD();
+      setLoading(100,'Spawn ready');
+      setTimeout(()=>$('#loading-screen').classList.add('hidden'),350);
+      if(innerWidth>760&&canvas.requestPointerLock)canvas.requestPointerLock();
+    }catch(error){
+      setLoading(100,'The forest could not start',`Failed to start: ${error?.stack||error}`);
+      console.error('Dreamwood startup failed',error);
+    }
+  });
 }
 function loadGame(){try{const s=JSON.parse(localStorage.getItem(saveKey));if(!s)return false;Object.assign(player,s.player||{});Object.assign(game,s.game||{});game.started=true;game.ending=false;return true}catch{return false}}
 function saveGame(){const safeGame={elapsed:game.elapsed,day:game.day,night:game.night,buildings:game.buildings,fire:game.fire,radio:game.radio,signal:game.signal,kills:game.kills,hunterMet:game.hunterMet,pilotMet:game.pilotMet,entitiesSeen:game.entitiesSeen,bloodMoonSeen:game.bloodMoonSeen};localStorage.setItem(saveKey,JSON.stringify({player,game:safeGame}));say('Field notes saved · This place will remember.');$('#save-button').textContent='✓';setTimeout(()=>$('#save-button').textContent='▣',1000)}
