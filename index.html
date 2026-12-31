@@ -32,14 +32,14 @@
         <div class="game-frame">
           <div class="frame-topline"><span><i class="tiny-square"></i> LIVE FEED <span id="statusText">— WAITING FOR DUSK</span></span><span class="coordinate" id="coords">N 41°52' · W 123°14'</span></div>
           <div class="canvas-wrap">
-            <canvas id="game" width="960" height="560" aria-label="Top-down forest survival game"></canvas>
+            <canvas id="game" width="960" height="560" aria-label="First-person forest survival game"></canvas>
             <div class="screen-cover" id="cover">
               <div class="cover-card">
                 <div class="cover-kicker"><span>✳</span> EMERGENCY BROADCAST · 10/14/87</div>
                 <h2>They only come<br>after <em>dark.</em></h2>
                 <p>Find supplies. Build a fire. Make it through four nights and reach the ranger road.</p>
                 <button class="start-button" id="startButton">ENTER THE WOODS <span>↗</span></button>
-                <div class="cover-hint">HEADPHONES RECOMMENDED · NOTHING ELSE IS</div>
+                <div class="cover-hint">CLICK TO LOOK AROUND · HEADPHONES RECOMMENDED</div>
               </div>
             </div>
             <div class="toast" id="toast" aria-live="polite"></div>
@@ -48,7 +48,7 @@
               <div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
             </div>
           </div>
-          <div class="game-footer"><span><span class="keycap">WASD</span> MOVE <span class="keycap">E</span> GATHER <span class="keycap">F</span> FIRE <span class="keycap">SPACE</span> SHOVE</span><span class="footer-right">A PLACE THAT DOESN'T WANT YOU HERE <b>✳</b></span></div>
+          <div class="game-footer"><span><span class="keycap">WASD</span> MOVE <span class="keycap">MOUSE</span> LOOK <span class="keycap">E</span> GATHER <span class="keycap">F</span> FIRE <span class="keycap">SPACE</span> SHOVE</span><span class="footer-right">A PLACE THAT DOESN'T WANT YOU HERE <b>✳</b></span></div>
         </div>
         <div class="mobile-actions"><button id="mobileGather">GATHER <small>E</small></button><button id="mobileFire">BUILD FIRE <small>F</small></button><button id="mobileShove">SHOVE <small>SPACE</small></button></div>
       </div>
