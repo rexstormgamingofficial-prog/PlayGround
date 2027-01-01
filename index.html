@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <meta name="theme-color" content="#111512" />
   <title>Dreamwood — After the last flight</title>
@@ -33,7 +34,7 @@
         <div class="day-card"><span class="moon-icon">◒</span><div><small id="phase-label">DAYLIGHT</small><strong id="day-label">DAY 01 <b>/ 10</b></strong></div><div class="day-progress"><span id="day-progress"></span></div></div>
         <div class="top-actions"><div class="weather"><span class="weather-dot"></span><span id="weather-label">FOG · 12°</span></div><button class="icon-button" id="save-button" title="Save game">▣</button><button class="icon-button" id="open-settings" title="Settings">⚙</button></div>
       </header>
-      <section class="needs-panel panel">
+      <section class="needs-panel panel layout-target" data-layout="needs-panel">
         <div class="panel-kicker">CONDITION <span>01 — 04</span></div>
         <div class="need-row"><span class="need-icon heart">♡</span><div class="need-info"><div><label>HEALTH</label><b id="health-value">100</b></div><div class="meter"><i id="health-meter" class="health-fill"></i></div></div></div>
         <div class="need-row"><span class="need-icon">⌁</span><div class="need-info"><div><label>HUNGER</label><b id="hunger-value">84</b></div><div class="meter"><i id="hunger-meter"></i></div></div></div>
@@ -52,7 +53,7 @@
     <div id="settings-modal" class="modal hidden"><div class="settings-window"><aside class="settings-sidebar"><div class="settings-brand"><span>✳</span><div>DREAMWOOD<small>FIELD SETTINGS</small></div></div><div class="settings-caption">PREFERENCES</div><nav id="settings-tabs"><button class="settings-tab active" data-tab="graphics"><span>◈</span> Graphics</button><button class="settings-tab" data-tab="camera"><span>⊙</span> Camera</button><button class="settings-tab" data-tab="controls"><span>⌘</span> Controls</button><button class="settings-tab" data-tab="audio"><span>♫</span> Audio</button><button class="settings-tab" data-tab="gameplay"><span>◷</span> Gameplay</button><button class="settings-tab" data-tab="accessibility"><span>◉</span> Accessibility</button></nav><div class="settings-sidebar-bottom"><span class="tiny-pulse"></span> CHANGES SAVE AUTOMATICALLY</div></aside><section class="settings-content"><div class="settings-heading"><div><span class="eyebrow">MAKE YOURSELF AT HOME</span><h2 id="settings-title">Graphics</h2></div><button id="close-settings" class="close-button">×</button></div><div class="settings-scroll" id="settings-body"></div><footer class="settings-footer"><span id="settings-saved">● &nbsp; All changes saved</span><button id="reset-settings" class="text-button">RESET TO DEFAULTS</button></footer></section></div></div>
     <div id="death-screen" class="screen hidden"><div class="eyebrow">THE WOODS KEEP WHAT THEY TAKE</div><h2>YOU DIDN'T<br>MAKE IT HOME.</h2><p id="death-reason">The forest grew quiet.</p><button class="primary-button" id="restart-button">TRY AGAIN <span>↗</span></button></div>
     <div id="ending-screen" class="screen hidden"><div class="eyebrow">DAY 10 · 06:42 AM</div><h2>YOU MADE IT<br><em>HOME.</em></h2><p>The helicopter lifts over the treetops.<br>Someone is still standing by the wreck, waving.</p><button class="primary-button" id="ending-continue">LET THE MORNING IN <span>↗</span></button></div>
-    <div id="mobile-controls" class="mobile-controls hidden"><div class="mobile-stick" id="move-stick"><i></i></div><div class="mobile-actions"><button data-action="interact">E</button><button data-action="light">◉</button><button data-action="run">⇧</button></div></div>
+    <div id="mobile-controls" class="mobile-controls hidden"><div class="mobile-stick layout-target" id="move-stick" data-layout="move-stick"><i></i></div><div class="mobile-actions layout-target" data-layout="mobile-actions"><button data-action="attack" aria-label="Attack">⚔</button><button data-action="jump" aria-label="Jump">↑</button><button data-action="crouch" aria-label="Crouch">▼</button><button data-action="flashlight" aria-label="Flashlight">◉</button><button data-action="interact" aria-label="Interact">E</button><button data-action="run" aria-label="Run">⇧</button></div></div>
   </main>
   <script type="module" src="game.js"></script>
 </body>
