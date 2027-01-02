@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+  </script>
 </head>
 <body>
   <main id="game-shell">
@@ -45,6 +48,7 @@
       <div class="location-tag"><span class="location-pin">⌖</span><div><strong id="location-name">THE CRASH SITE</strong><small>BLACKPINE FOREST · WASHINGTON</small></div></div>
       <div id="objective-card" class="objective-card panel"><div class="objective-top"><span class="eyebrow">CURRENT OBJECTIVE</span><span class="objective-index">01 / 04</span></div><strong id="objective-title">Find your bearings</strong><div class="objective-desc" id="objective-desc">Gather what you can. The radio says ten days.</div><div class="objective-progress"><span id="objective-count">0 / 4 gathered</span><div class="mini-meter"><i id="objective-meter"></i></div></div></div>
       <div id="interaction" class="interaction hidden"><span class="keycap">E</span><span id="interaction-label">PICK UP MATERIALS</span></div>
+      <div id="enemy-status" class="enemy-status hidden"><div class="enemy-head"><span id="enemy-name">STALKER</span><b id="enemy-hp-value">3 / 3</b></div><div class="enemy-meter"><i id="enemy-hp-bar"></i></div></div>
       <div id="event-toast" class="event-toast"></div>
       <div class="bottom-hud"><div class="flashlight-status"><span class="flash-icon">◉</span><div><small>FLASHLIGHT</small><div class="battery"><i id="battery-fill"></i></div></div><b id="battery-value">78%</b></div><div id="crosshair" class="crosshair"><i></i><i></i></div><div class="quickbar"><div class="quick-slot active"><small>1</small><span>◩</span><b>HATCHET</b></div><div class="quick-slot"><small>2</small><span>⌁</span><b>TORCH</b></div><div class="quick-slot"><small>3</small><span>◌</span><b>MEDKIT</b></div><button class="inventory-button" id="inventory-toggle"><span>▤</span> PACK <kbd>TAB</kbd></button></div></div>
       <div id="inventory-panel" class="inventory-panel panel hidden"><div class="inventory-head"><div><span class="eyebrow">YOUR BELONGINGS</span><h2>Field pack</h2></div><button class="close-button" data-close="inventory-panel">×</button></div><div class="resource-grid" id="resource-grid"></div><div class="craft-section"><div class="panel-kicker">FIELD CRAFTING <span>NO BENCH NEEDED</span></div><div class="craft-row"><div><b>Rough shelter</b><small>Wood × 8 · Stone × 3</small></div><button class="craft-button" data-craft="shelter">BUILD</button></div><div class="craft-row"><div><b>Campfire</b><small>Wood × 5 · Stone × 2</small></div><button class="craft-button" data-craft="fire">BUILD</button></div><div class="craft-row"><div><b>Trail ration</b><small>Food × 1 · Water × 1</small></div><button class="craft-button" data-craft="ration">USE</button></div><div class="craft-row"><div><b>Radio repair kit</b><small>Metal × 4 · Wire × 2</small></div><button class="craft-button" data-craft="radio">CRAFT</button></div></div></div>
